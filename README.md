@@ -106,6 +106,16 @@ https://github.com/JezhikLaas/echoes-of-history/releases/latest/download/module.
 
 Click Install.
 ------
+## 🏰 Foundry VTT Hosting
+
+This module is made by the people behind Domla Foundry Hosting:
+[managed Foundry VTT hosting from Germany](https://foundry.domla.de/en) for pen & paper groups.
+No port forwarding, servers in Germany, support in English and German, and 14 days free to try.
+All you need is your own Foundry VTT license. The module does not depend on our hosting.
+
+Auf Deutsch: [Foundry VTT Hosting aus Deutschland](https://foundry.domla.de/)
+
+------
 *Remember!*
 
 **Noble be man, helpful and good.**

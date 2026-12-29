@@ -1,6 +1,7 @@
 import {MODULE_ID} from "../constants";
 import {MacroWithPermission, VisionEntry} from "../settings";
 import {warn} from "../utils/notifications";
+import {isVideo} from "../media";
 import {EchoesBaseEditSheet} from "./echoes-base-edit-sheet";
 
 export class VisionEditDialog extends EchoesBaseEditSheet<VisionEntry> {
@@ -46,6 +47,9 @@ export class VisionEditDialog extends EchoesBaseEditSheet<VisionEntry> {
 
         return {
             entry: this.entry,
+            isVideo: isVideo(this.entry.path),
+            isLoop: this.entry.loop !== false,
+            hasSound: this.entry.sound !== false,
             defaultIn: settings.get(MODULE_ID, "echoFadeIn"),
             defaultOut: settings.get(MODULE_ID, "echoFadeOut"),
             folders: folders,
@@ -73,6 +77,7 @@ export class VisionEditDialog extends EchoesBaseEditSheet<VisionEntry> {
             name: data.name || this.entry.name,
             fadeIn: Number(data.fadeIn),
             fadeOut: Number(data.fadeOut),
+            ...(isVideo(this.entry.path) ? {loop: formData.has("loop"), sound: formData.has("sound")} : {}),
             parentId: data.parentId || null,
             fadeInExecute: data.fadeInExecute,
             fadeOutExecute: data.fadeOutExecute

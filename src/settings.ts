@@ -131,6 +131,9 @@ export interface VisionEntry {
     parentId: string | null;
     fadeInExecute: MacroEntry;
     fadeOutExecute: MacroEntry;
+    /** Videos only; a missing value means true. */
+    loop?: boolean;
+    sound?: boolean;
 }
 
 export interface FolderEntry {

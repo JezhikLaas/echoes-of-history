@@ -15,6 +15,8 @@
       "fade-in-hint": "Die Zeit in Millisekunden, die ein Bild benötigt, um vollständig zu erscheinen.",
       "fade-out-name": "Visions: Standard Fade-Out (ms)",
       "fade-out-hint": "Die Zeit in Millisekunden, die ein Bild benötigt, um zu verschwinden.",
+      "loop-label": "In Schleife abspielen",
+      "sound-label": "Ton abspielen",
       "path-label": "Dateipfad",
       "path-hint": "Der Dateipfad zum einem anzuzeigenden Bild.",
       "name-label": "Anzeigename",
@@ -63,7 +65,7 @@
     },
     "sidebar": {
       "title": "Bilder einblenden",
-      "add-image": "Bild hinzufügen",
+      "add-image": "Bild/Video hinzufügen",
       "add-mime": "Mime hinzufügen",
       "show": "Einblenden",
       "remove": "Löschen",

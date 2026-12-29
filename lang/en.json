@@ -15,6 +15,8 @@
       "fade-in-hint": "The time in milliseconds for a vision to fully fade in.",
       "fade-out-name": "Visions: Default Fade-Out (ms)",
       "fade-out-hint": "The time in milliseconds for a vision to disappear.",
+      "loop-label": "Play in a loop",
+      "sound-label": "Play sound",
       "path-label": "File path",
       "path-hint": "Path to the image to be displayed",
       "name-label": "Display name",
@@ -63,7 +65,7 @@
     },
     "sidebar": {
       "title": "Fade in images",
-      "add-image": "Add image",
+      "add-image": "Add image/video",
       "add-mime": "Add mime",
       "show": "Fad in",
       "remove": "Delete",

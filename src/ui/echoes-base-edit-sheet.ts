@@ -27,6 +27,11 @@ export class EchoesBaseEditSheet<T extends DataEntry> extends HandlebarsApplicat
                 const formData = new FormData(this.element as HTMLFormElement);
                 const expanded = foundry.utils.expandObject(Object.fromEntries(formData.entries())) as any;
 
+                // Unchecked boxes are missing from the form data.
+                html.querySelectorAll<HTMLInputElement>('input[type="checkbox"]').forEach(box => {
+                    expanded[box.name] = box.checked;
+                });
+
                 Object.assign(this.entry, expanded);
                 this.render();
             });

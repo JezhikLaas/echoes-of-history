@@ -10,7 +10,14 @@
         {{else if (eq type "mime")}}
             <img class="eoh-thumb eoh-thumb-mime" src="{{path}}" alt="" loading="lazy">
         {{else}}
-            <img class="eoh-thumb" src="{{path}}" alt="" loading="lazy">
+            {{#if isVideo}}
+                <span class="eoh-thumb-video">
+                    <video class="eoh-thumb" src="{{path}}#t=0.1" preload="metadata" muted></video>
+                    <i class="fas fa-film"></i>
+                </span>
+            {{else}}
+                <img class="eoh-thumb" src="{{path}}" alt="" loading="lazy">
+            {{/if}}
         {{/if}}
 
         <span class="image-name">

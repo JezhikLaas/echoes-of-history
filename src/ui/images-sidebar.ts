@@ -8,6 +8,7 @@ import { TheatreStage } from "./theatre-stage";
 import { warn } from "../utils/notifications";
 import { MimeEdit } from "./mime-edit";
 import { MimeManager } from "../mime-manager";
+import { isVideo } from "../media";
 
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
 
@@ -188,7 +189,7 @@ export class ImagesSidebar extends HandlebarsApplicationMixin(ApplicationV2) {
 
     static async #onAddImage(this: ImagesSidebar, _event: PointerEvent, _target: HTMLElement) {
         const picker = new (foundry.applications.apps as any).FilePicker({
-            type: "image",
+            type: "imagevideo",
             callback: (path: string) => this._addImage(path)
         });
         picker.render(true);
@@ -484,6 +485,7 @@ export class ImagesSidebar extends HandlebarsApplicationMixin(ApplicationV2) {
             ...e,
             type: e.type || "vision",
             parentId: e.parentId || null,
+            isVideo: isVideo(e.path),
         }));
 
         const buildTree = (parentId: string | null = null): any[] => {

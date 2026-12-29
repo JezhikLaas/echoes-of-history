@@ -1,4 +1,8 @@
 # Changelog
+## [0.9.0] - 2026-12-29
+### New
+- Visions can be videos (MP4, WebM), with loop and sound selectable per video
+
 ## [0.7.1] - 2026-12-29
 ### Fixes
 - Adds missing files to release

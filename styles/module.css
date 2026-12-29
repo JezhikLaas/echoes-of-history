@@ -110,7 +110,13 @@
     cursor: pointer;
 }
 
-#cine-show-image {
+#cine-show-image[hidden],
+#cine-show-video[hidden] {
+    display: none;
+}
+
+#cine-show-image,
+#cine-show-video {
     max-width: 90%;
     max-height: 90%;
     object-fit: contain;
@@ -523,4 +529,19 @@
 #echoes-of-history-sidebar .domla-credit {
     flex: 0 0 auto;
     margin: auto 0 0;
+}
+
+#echoes-of-history-sidebar .eoh-thumb-video {
+    position: relative;
+    display: flex;
+    flex: 0 0 auto;
+}
+
+#echoes-of-history-sidebar .eoh-thumb-video i {
+    position: absolute;
+    right: 2px;
+    bottom: 2px;
+    font-size: 0.65rem;
+    color: #fff7d6;
+    text-shadow: 0 0 3px #000, 0 0 3px #000;
 }

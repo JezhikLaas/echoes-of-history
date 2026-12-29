@@ -5,17 +5,24 @@ import { CineasticScenes } from "./api/cineastic-scenes";
 import { SocketDispatcher } from "./socket-dispatcher";
 import { MacroManager } from "./macro-manager";
 import { sleep } from "./utils";
+import { isVideo } from "./media";
+import { VisionVideo } from "./vision-video";
 
 export class VisionManager {
     public static initialize() {
         const overlay = document.createElement("div");
 
         overlay.id = "cine-show-overlay";
-        overlay.innerHTML = `<img id="cine-show-image" src="" alt="">`;
+        overlay.innerHTML = `<img id="cine-show-image" src="" alt=""><video id="cine-show-video" playsinline preload="auto" hidden></video>`;
         document.body.appendChild(overlay);
 
         overlay.addEventListener("click", async () => {
             await VisionManager.hideVision();
+        });
+
+        Hooks.on("globalAmbientVolumeChanged" as any, () => {
+            const video = VisionManager.videoElement;
+            if (video) VisionVideo.applyVolume(video);
         });
 
         writeLog("Restoring active vision after refresh");
@@ -98,6 +105,10 @@ export class VisionManager {
         }
     }
 
+    private static get videoElement(): HTMLVideoElement | null {
+        return document.getElementById("cine-show-video") as HTMLVideoElement | null;
+    }
+
     private static async setActiveId(id: string | null) {
         const settings = game.settings as any;
         await settings.set(MODULE_ID, "activeVisionState", id || "");
@@ -133,7 +144,17 @@ export class VisionManager {
         overlay.style.setProperty('--vision-fade-in', `${durationIn}ms`);
         overlay.style.setProperty('--vision-fade-out', `${entry.fadeOut}ms`);
 
-        img.src = entry.path;
+        const video = this.videoElement;
+        if (video && isVideo(entry.path)) {
+            img.hidden = true;
+            img.removeAttribute("src");
+            // Entries saved before videos existed have neither flag: both default to on.
+            VisionVideo.start(video, entry.path, entry.loop !== false, entry.sound !== false);
+        } else {
+            if (video) VisionVideo.stop(video);
+            img.hidden = false;
+            img.src = entry.path;
+        }
         overlay.classList.remove("hiding");
         overlay.classList.add("active");
     }
@@ -143,6 +164,12 @@ export class VisionManager {
         if (overlay) {
             overlay.classList.add("hiding");
             overlay.classList.remove("active");
+
+            const video = this.videoElement;
+            if (video && !video.hidden) {
+                const fadeOut = parseFloat(overlay.style.getPropertyValue("--vision-fade-out")) || 0;
+                VisionVideo.stop(video, fadeOut);
+            }
         }
     }
 }

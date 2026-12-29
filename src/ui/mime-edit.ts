@@ -11,6 +11,7 @@ export class MimeEdit extends EchoesBaseEditSheet<MimeEntry> {
     static override DEFAULT_OPTIONS = {
         tag: "form",
         id: "mime-edit-dialog",
+        classes: ["domla", "echoes-of-history-dialog"],
         window: {title: "echoes-of-history.settings.mime-title", resizable: false},
         position: {width: 700},
         actions: {

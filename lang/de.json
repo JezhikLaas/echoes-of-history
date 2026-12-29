@@ -54,6 +54,13 @@
     "recap-editor": {
       "sections_saved": "[{name}] {length} Abschnitt(e) gespeichert."
     },
+    "credit": {
+      "text": "Ein Modul von",
+      "url": "https://foundry.domla.de/"
+    },
+    "stage": {
+      "move-hint": "Ziehen verschiebt die Bilder, Doppelklick setzt sie zurück"
+    },
     "sidebar": {
       "title": "Bilder einblenden",
       "add-image": "Bild hinzufügen",

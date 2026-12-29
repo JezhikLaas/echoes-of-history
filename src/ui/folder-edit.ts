@@ -17,7 +17,7 @@ export class FolderEditDialog extends HandlebarsApplicationMixin(ApplicationV2) 
     static override DEFAULT_OPTIONS = {
         tag: "form",
         id: "folder-edit-dialog",
-        classes: ["echoes-of-history-dialog"],
+        classes: ["domla", "echoes-of-history-dialog"],
         position: { width: 400 },
         window: {
             icon: "fas fa-folder",

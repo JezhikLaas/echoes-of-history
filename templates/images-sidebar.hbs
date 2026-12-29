@@ -1,4 +1,19 @@
 <div class="echoes-of-history-sidebar">
+    <header class="eoh-header">
+        <h3 class="eoh-title">Echoes of History</h3>
+        <div class="eoh-toolbar">
+            <button type="button" class="domla-primary eoh-add-image" data-action="addImage">
+                <i class="fas fa-image"></i> {{localize "echoes-of-history.sidebar.add-image"}}
+            </button>
+            <button type="button" class="eoh-tool" data-action="createMime" title="{{localize 'echoes-of-history.sidebar.add-mime'}}">
+                <i class="fas fa-user-plus"></i>
+            </button>
+            <button type="button" class="eoh-tool" data-action="addFolder" title="{{localize 'echoes-of-history.folders.new-folder'}}">
+                <i class="fas fa-folder-plus"></i>
+            </button>
+        </div>
+    </header>
+
     <div class="eoh-open-stage" data-action="open-stage">
         <div class="eoh-open-stage-label">
             <i class="fas fa-theater-masks"></i>
@@ -7,24 +22,12 @@
         <div class="eoh-open-stage-hint">{{localize "echoes-of-history.sidebar.quick-show"}}</div>
     </div>
 
-    <hr>
-    <div class="eoh-mime-list">
-        {{#each images}}
-        {{/each}}
-    </div>
-
-    <header class="sidebar-header flexrow">
-        <button data-action="addImage"><i class="fas fa-image"></i> {{localize "echoes-of-history.sidebar.add-image"}}</button>
-        <button data-action="addFolder"><i class="fas fa-folder-plus"></i></button>
-        <button class="icon-button active" data-action="createMime" title="{{localize 'echoes-of-history.sidebar.add-mime'}}">
-            <i class="fas fa-user-plus"></i>
-        </button>
-    </header>
     <ul class="image-list directory-list">
         {{#each tree}}
             {{> directoryItem this}}
         {{/each}}
     </ul>
+
     {{#if isTheatreActive}}
         <footer class="theatre-control-panel">
             <button type="button" class="stop-theatre-btn" data-action="closeStage">
@@ -32,4 +35,6 @@
             </button>
         </footer>
     {{/if}}
+
+    <p class="domla-credit">{{localize "echoes-of-history.credit.text"}} <a href="{{localize "echoes-of-history.credit.url"}}" target="_blank" rel="noopener">Domla Foundry Hosting</a></p>
 </div>

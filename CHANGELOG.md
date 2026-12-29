@@ -1,4 +1,10 @@
 # Changelog
+## 0.7.0 - 2026-12-29
+### New
+- Shared Domla look (light and dark) for the sidebar, the edit windows and the theatre stage
+- Sidebar with thumbnails for images and mimes
+- Theatre stage: every user can drag the row of pictures to another place; the performance keeps running
+
 ## [0.3.0] - 2026-03-22
 ### New
 - Introduced a sidebar tab for managing prepared images with synchronized fade-in/out effects.

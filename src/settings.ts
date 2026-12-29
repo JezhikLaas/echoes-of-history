@@ -82,6 +82,14 @@ export function registerSettings(): void {
         type: String,
         default: ""
     });
+    // Where this client has moved the row of mimes.
+    settings.register(MODULE_ID, "stagePosition", {
+        name: "Theatre stage position",
+        scope: "client",
+        config: false,
+        type: Object,
+        default: { x: 0, y: 0 }
+    });
     settings.register(MODULE_ID, "activeStageState", {
         name: "Active theatre stage state",
         scope: "world",

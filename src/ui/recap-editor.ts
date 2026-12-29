@@ -8,6 +8,7 @@ export class RecapEditor extends HandlebarsApplicationMixin(ApplicationV2) {
     static override DEFAULT_OPTIONS: any = {
         id: `${MODULE_ID}-recap-editor`,
         tag: "form",
+        classes: ["domla", "echoes-of-history-dialog"],
         window: {
             title: "echoes-of-history.settings.recap-title",
             resizable: true

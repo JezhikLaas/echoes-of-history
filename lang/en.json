@@ -54,6 +54,13 @@
     "recap-editor": {
       "sections_saved": "[{name}] {length} sections(s) saved."
     },
+    "credit": {
+      "text": "A module by",
+      "url": "https://foundry.domla.de/en"
+    },
+    "stage": {
+      "move-hint": "Drag to move the pictures, double-click to reset"
+    },
     "sidebar": {
       "title": "Fade in images",
       "add-image": "Add image",

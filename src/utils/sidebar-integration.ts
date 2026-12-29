@@ -67,7 +67,7 @@ export class SidebarIntegration {
         const $html = $(html);
         const $content = $html.find("#sidebar-content");
         if ($content.find(`[data-tab="${id}"]`).length === 0) {
-            $content.append(`<section class="tab" data-tab="${id}" id="${id}-sidebar"></section>`);
+            $content.append(`<section class="tab domla" data-tab="${id}" id="${id}-sidebar"></section>`);
         }
 
         const container = html.querySelector(`#${id}-sidebar`);

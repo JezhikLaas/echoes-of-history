@@ -11,6 +11,7 @@ export class VisionEditDialog extends EchoesBaseEditSheet<VisionEntry> {
     static override DEFAULT_OPTIONS = {
         tag: "form",
         id: "vision-edit-dialog",
+        classes: ["domla", "echoes-of-history-dialog"],
         window: { title: "echoes-of-history.settings.vision-title", resizable: false },
         position: { width: 700 },
         actions: {

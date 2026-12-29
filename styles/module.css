@@ -9,16 +9,6 @@
     }
 }
 
-.echo-info.clickable {
-    cursor: pointer;
-    transition: color 0.2s ease;
-}
-
-.echo-info.clickable:hover .image-name {
-    color: lightblue;
-    text-shadow: 0 0 5px #666666;
-}
-
 .eoh-recap-overlay {
     position: fixed;
     inset: 0;
@@ -53,7 +43,7 @@
     backdrop-filter: none;
 
     text-align: center;
-    color: #f4f4f4;
+    color: #f7ecd6;
 }
 
 .eoh-recap-body {
@@ -71,7 +61,8 @@
 .eoh-recap-slide {
     font-size: clamp(22px, 2.2vw, 34px);
     line-height: 1.35;
-    font-weight: 650;
+    font-family: "Domla Cinzel", "Modesto Condensed", serif;
+    font-weight: 600;
 
     white-space: pre-wrap;     /* <- Zeilenumbrüche (\n) werden angezeigt */
     overflow-wrap: anywhere;   /* <- lange Wörter/URLs brechen um */
@@ -80,7 +71,9 @@
 
 .eoh-recap-hint {
     margin-top: 18px;
-    opacity: 0.55;
+    color: #f4ddb7;
+    font-family: "Domla Cinzel", "Modesto Condensed", serif;
+    opacity: 0.7;
     font-size: 12px;
     letter-spacing: 0.08em;
 }
@@ -122,59 +115,9 @@
     max-height: 90%;
     object-fit: contain;
     box-shadow: 0 0 50px rgba(0, 0, 0, 1);
-    border: 1px solid #444;
+    border: 1px solid #a06535;
+    border-radius: 6px;
     pointer-events: auto;
-}
-
-#echoes-of-history-sidebar.tab.active {
-    display: flex;
-    flex-direction: column;
-}
-
-#echoes-of-history-sidebar.tab.active .echoes-of-history-app-shell {
-    display: flex;
-    flex-direction: column;
-    flex: 1;
-    height: 100%;
-    overflow: hidden;
-}
-
-.echoes-of-history-sidebar {
-    display: flex;
-    flex-direction: column;
-    height: 100%;
-}
-
-.echoes-of-history-sidebar .image-list {
-    flex: 1;
-    overflow-y: auto;
-}
-
-#echoes-of-history-sidebar.tab {
-    display: none;
-    background: #1a1a1a;
-    color: #f0f0e0;
-    height: 100%;
-    border-left: 1px solid #444;
-    box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.5);
-    overflow: hidden;
-}
-
-#echoes-of-history-sidebar button {
-    background: #2a2a2a;
-    color: #ccc;
-    border: 1px solid #444;
-    border-radius: 0; /* Eckig wirkt technischer */
-    padding: 8px;
-    font-family: inherit;
-    transition: all 0.2s;
-}
-
-#echoes-of-history-sidebar button:hover {
-    background: #3a3a3a;
-    border-color: #ff6400;
-    color: #fff;
-    box-shadow: 0 0 10px rgba(255, 100, 0, 0.2);
 }
 
 #theatre-stage {
@@ -189,100 +132,23 @@
     padding-bottom: 5vh;
 }
 
-@scope (.echoes-of-history-app-shell) {
-    .directory-item {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        padding: 3px 5px;
-        gap: 8px;
-    }
-
-    .echo-info {
-        flex: 1;
-        min-width: 0;
-        display: flex;
-        align-items: center;
-        white-space: nowrap;
-    }
-
-    .image-name {
-        overflow: hidden;
-        text-overflow: ellipsis;
-        white-space: nowrap;
-    }
-
-    .controls {
-        display: flex;
-        flex: 0 0 auto;
-        gap: 4px;
-    }
-
-    .icon-button {
-        width: 22px;
-        height: 22px;
-        line-height: 22px;
-        padding: 0;
-        font-size: 10px;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-    }
-}
-
-@scope (.echoes-of-history-sidebar) {
-    .theatre-btn i {
-        color: #f1c40f;
-        text-shadow: 0 0 5px rgba(241, 196, 15, 0.5);
-    }
-
-    .theatre-btn:hover i {
-        color: #fff;
-        filter: drop-shadow(0 0 8px #f1c40f);
-    }
-
-    .theatre-control-panel {
-        margin-top: auto;
-        padding: 8px;
-        border-top: 1px solid #444;
-        background: #111;
-    }
-
-    .theatre-control-panel .stop-theatre-btn {
-        width: 100%;
-        background: #5a1a1a;
-        color: #f0c0c0;
-        border: 1px solid #7f0d0d;
-        padding: 8px;
-        cursor: pointer;
-        font-family: inherit;
-        transition: all 0.2s;
-    }
-
-    .theatre-control-panel .stop-theatre-btn:hover {
-        background: #7f2020;
-        border-color: #c0392b;
-        color: #fff;
-    }
-}
-
 @scope (.echoes-of-history) {
     .vision-edit-container .section-divider {
         display: flex;
         align-items: center;
         text-align: center;
         margin: 20px 0 10px 0;
-        font-weight: bold;
-        font-variant: small-caps;
-        text-transform: uppercase;
-        letter-spacing: 1px;
+        font-family: var(--domla-font);
+        font-weight: 700;
+        color: var(--domla-heading);
+        letter-spacing: 0.04em;
     }
 
     .vision-edit-container .section-divider::before,
     .vision-edit-container .section-divider::after {
         content: '';
         flex: 1;
-        border-bottom: 1px solid #7774;
+        border-bottom: 1px solid var(--domla-line);
     }
 
     .vision-edit-container .section-divider:not(:empty)::before {
@@ -299,7 +165,43 @@
         align-items: flex-end;
         justify-content: center;
         pointer-events: auto;
-        max-width: 95vw
+        max-width: 95vw;
+        position: relative;
+        cursor: grab;
+        touch-action: none;
+        user-select: none;
+    }
+
+    .mimes-ensemble.is-dragging,
+    .mimes-ensemble.is-dragging * {
+        cursor: grabbing;
+    }
+
+    /* Appears on hover above the row; it shows that the row can be moved. */
+    .mimes-grip {
+        position: absolute;
+        top: -34px;
+        left: 50%;
+        translate: -50% 0;
+        padding: 4px 18px;
+        border: 1px solid #a06535;
+        border-radius: 999px;
+        background: linear-gradient(#3f1d0ae6, #1c1917e6);
+        color: #f4ddb7;
+        opacity: 0;
+        transition: opacity 0.3s ease;
+    }
+
+    .mimes-ensemble:hover .mimes-grip,
+    .mimes-ensemble.is-dragging .mimes-grip {
+        opacity: 1;
+    }
+
+    /* Keeps the grip reachable while the pointer travels from a portrait up to it. */
+    .mimes-grip::after {
+        content: "";
+        position: absolute;
+        inset: 100% -20px -20px;
     }
 
     .mime-actor {
@@ -320,28 +222,28 @@
         animation: mime-materialize 1.5s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
 
-    .mime-actor:nth-child(1) {
+    .mime-actor:nth-of-type(1) {
         animation-delay: 0.2s;
     }
-    .mime-actor:nth-child(2) {
+    .mime-actor:nth-of-type(2) {
         animation-delay: 0.4s;
     }
-    .mime-actor:nth-child(3) {
+    .mime-actor:nth-of-type(3) {
         animation-delay: 0.6s;
     }
-    .mime-actor:nth-child(4) {
+    .mime-actor:nth-of-type(4) {
         animation-delay: 0.8s;
     }
-    .mime-actor:nth-child(5) {
+    .mime-actor:nth-of-type(5) {
         animation-delay: 1.0s;
     }
-    .mime-actor:nth-child(6) {
+    .mime-actor:nth-of-type(6) {
         animation-delay: 1.2s;
     }
-    .mime-actor:nth-child(7) {
+    .mime-actor:nth-of-type(7) {
         animation-delay: 1.4s;
     }
-    .mime-actor:nth-child(8) {
+    .mime-actor:nth-of-type(8) {
         animation-delay: 1.6s;
     }
 
@@ -365,10 +267,11 @@
     }
 
     .mime-name {
-        font-family: "Signika", sans-serif;
-        color: white;
-        text-shadow: 0 0 8px black;
-        font-size: 1.2rem;
+        font-family: var(--domla-font);
+        font-weight: 700;
+        color: #fff7d6;
+        text-shadow: 0 1px 6px #000, 0 0 12px #000;
+        font-size: 1.3rem;
         display: block;
         text-align: center;
         opacity: 0;
@@ -381,30 +284,243 @@
     }
 
     .hud-button {
-        border: 1px solid var(--color-border-highlight);
+        border: 1px solid var(--domla-accent);
         border-radius: 5px;
         transition: all 0.2s ease-in-out;
     }
 
     .hud-button:hover {
-        box-shadow: 0 0 10px var(--color-shadow-highlight);
-        color: #f0ad4e;
+        box-shadow: 0 0 10px var(--domla-accent);
+        color: var(--domla-accent);
         transform: scale(1.1);
     }
 }
 
-.eoh-open-stage {
-    border: 2px dashed var(--color-border-dark);
-    border-radius: 8px;
-    padding: 15px;
-    text-align: center;
-    transition: all 0.3s ease;
-    background: rgba(0, 0, 0, 0.1);
+/* ---------- Sidebar. Colours come from styles/domla.css (--domla-*). ---------- */
+
+#echoes-of-history-sidebar.tab {
+    display: none;
+    height: 100%;
+    overflow: hidden;
 }
 
-.eoh-open-stage.drag-hover {
-    border-color: #f0ad4e;
-    box-shadow: 0 0 15px rgba(240, 173, 78, 0.5);
-    background: rgba(240, 173, 78, 0.1);
-    transform: scale(1.02);
+#echoes-of-history-sidebar.tab.active {
+    display: flex;
+    flex-direction: column;
+}
+
+#echoes-of-history-sidebar .echoes-of-history-app-shell {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+    background: var(--domla-ground);
+}
+
+#echoes-of-history-sidebar .echoes-of-history-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    height: 100%;
+    min-height: 0;
+    padding: 0.5rem;
+}
+
+#echoes-of-history-sidebar .eoh-header {
+    flex: 0 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--domla-line);
+}
+
+#echoes-of-history-sidebar .eoh-title {
+    margin: 0;
+    border: none;
+    text-align: center;
+    text-shadow: none;
+    font-family: var(--domla-font);
+    font-weight: 700;
+    font-size: 1.15rem;
+    color: var(--domla-heading);
+}
+
+#echoes-of-history-sidebar .eoh-toolbar {
+    display: flex;
+    gap: 0.25rem;
+}
+
+#echoes-of-history-sidebar .eoh-add-image {
+    flex: 1;
+    min-width: 0;
+    background: var(--domla-accent);
+    border-color: var(--domla-accent-strong);
+    color: var(--domla-on-accent);
+}
+
+#echoes-of-history-sidebar .eoh-tool {
+    flex: 0 0 2.25rem;
+}
+
+#echoes-of-history-sidebar .eoh-open-stage {
+    flex: 0 0 auto;
+    padding: 0.6rem;
+    text-align: center;
+    border: 2px dashed var(--domla-line);
+    border-radius: 6px;
+    background: var(--domla-surface);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+#echoes-of-history-sidebar .eoh-open-stage-label {
+    font-family: var(--domla-font);
+    font-weight: 700;
+    color: var(--domla-heading);
+}
+
+#echoes-of-history-sidebar .eoh-open-stage-hint {
+    font-size: 0.8rem;
+    opacity: 0.8;
+}
+
+#echoes-of-history-sidebar .eoh-open-stage.drag-hover,
+#echoes-of-history-sidebar .eoh-open-stage:hover {
+    border-color: var(--domla-accent);
+    box-shadow: 0 0 10px var(--domla-line);
+}
+
+#echoes-of-history-sidebar .image-list {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    scrollbar-color: var(--domla-accent) transparent;
+}
+
+#echoes-of-history-sidebar .directory-item {
+    box-sizing: border-box;
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 0.5rem;
+    width: auto;
+    margin: 0 0 0.25rem;
+    padding: 0.25rem 0.4rem;
+    border: 1px solid var(--domla-line);
+    border-radius: 6px;
+    background: var(--domla-surface);
+}
+
+#echoes-of-history-sidebar .directory-item:hover {
+    border-color: var(--domla-accent);
+}
+
+#echoes-of-history-sidebar .folder-item {
+    min-height: 2.25rem;
+}
+
+#echoes-of-history-sidebar .folder-item .image-name {
+    font-family: var(--domla-font);
+    font-weight: 600;
+    color: var(--domla-heading);
+}
+
+#echoes-of-history-sidebar .eoh-children {
+    margin-left: 0.5rem;
+    padding-left: 0.5rem;
+    border-left: 2px solid var(--domla-line);
+}
+
+#echoes-of-history-sidebar .echo-info {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    cursor: pointer;
+}
+
+#echoes-of-history-sidebar .eoh-folder-icon {
+    color: var(--domla-accent);
+}
+
+#echoes-of-history-sidebar .eoh-thumb {
+    flex: 0 0 auto;
+    width: 3rem;
+    height: 2.25rem;
+    object-fit: cover;
+    border: 1px solid var(--domla-line);
+    border-radius: 4px;
+}
+
+#echoes-of-history-sidebar .eoh-thumb-mime {
+    width: 2.25rem;
+    height: 2.75rem;
+    object-position: top;
+}
+
+#echoes-of-history-sidebar .image-name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+#echoes-of-history-sidebar .echo-info:hover .image-name {
+    color: var(--domla-accent);
+}
+
+#echoes-of-history-sidebar .controls {
+    display: flex;
+    flex: 0 0 auto;
+    gap: 2px;
+}
+
+#echoes-of-history-sidebar .icon-button {
+    width: 1.6rem;
+    height: 1.6rem;
+    min-height: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 0.75rem;
+    border: 1px solid transparent;
+    background: none;
+}
+
+#echoes-of-history-sidebar .icon-button:hover {
+    border-color: var(--domla-accent);
+    color: var(--domla-accent);
+}
+
+#echoes-of-history-sidebar .icon-button.danger:hover {
+    border-color: var(--domla-warn);
+    color: var(--domla-warn);
+}
+
+#echoes-of-history-sidebar .theatre-btn {
+    color: var(--domla-accent);
+}
+
+#echoes-of-history-sidebar .theatre-control-panel {
+    flex: 0 0 auto;
+    padding-top: 0.5rem;
+    border-top: 1px solid var(--domla-line);
+}
+
+#echoes-of-history-sidebar .stop-theatre-btn {
+    width: 100%;
+    border-color: var(--domla-warn);
+    color: var(--domla-warn);
+    font-family: var(--domla-font);
+    font-weight: 600;
+}
+
+#echoes-of-history-sidebar .domla-credit {
+    flex: 0 0 auto;
+    margin: auto 0 0;
 }

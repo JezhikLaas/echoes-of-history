@@ -1,6 +1,9 @@
 <div class="echoes-of-history" style="display: contents">
-    <section class="theatre-stage-wrapper {{#if isOpening}}is-opening{{/if}}">
+    <section class="theatre-stage-wrapper domla {{#if isOpening}}is-opening{{/if}}">
         <div class="mimes-ensemble">
+            <span class="mimes-grip" title="{{localize 'echoes-of-history.stage.move-hint'}}">
+                <i class="fas fa-up-down-left-right"></i>
+            </span>
             {{#each ensemble as |mime|}}
                 <div class="mime-actor  {{#if (eq mime.id ../activeMimeId)}}is-active{{/if}}"
                      data-id="{{mime.id}}"
@@ -10,7 +13,7 @@
                      style="{{#unless mime.visible}}display: none;{{/unless}}">
 
                     <div class="mime-portrait-frame">
-                        <img src="{{mime.path}}" alt="{{mime.name}}" class="mime-img" />
+                        <img src="{{mime.path}}" alt="{{mime.name}}" class="mime-img" draggable="false" />
                         <div class="mime-spotlight-glow"></div>
                     </div>
 

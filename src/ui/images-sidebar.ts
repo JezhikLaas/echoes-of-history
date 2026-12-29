@@ -217,6 +217,7 @@ export class ImagesSidebar extends HandlebarsApplicationMixin(ApplicationV2) {
         const id = ImagesSidebar.getIdForEvent(target);
         if (id) {
             const confirm = await (foundry.applications.api as any).DialogV2.confirm({
+                classes: ["domla"],
                 window: { title: game.i18n?.localize("echoes-of-history.sidebar.delete-title") },
                 content: `<p>${game.i18n?.localize("echoes-of-history.sidebar.delete-text")}</p>`,
                 rejectClose: false,
@@ -236,6 +237,7 @@ export class ImagesSidebar extends HandlebarsApplicationMixin(ApplicationV2) {
         const id = row?.dataset.id;
         if (id) {
             const confirm = await (foundry.applications.api as any).DialogV2.confirm({
+                classes: ["domla"],
                 window: { title: game.i18n?.localize("echoes-of-history.folders.delete-title") },
                 content: `<p>${game.i18n?.localize("echoes-of-history.folders.delete-text")}</p>`,
                 rejectClose: false,

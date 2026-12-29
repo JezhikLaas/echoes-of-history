@@ -2,6 +2,7 @@ import { MacroManager } from "../macro-manager";
 import { MODULE_ID } from "../constants";
 import { MimeEntry, StageState } from "../settings";
 import {writeWarn} from "../utils/logging";
+import { StageDrag } from "./stage-drag";
 
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
 
@@ -9,6 +10,7 @@ export class TheatreStage extends HandlebarsApplicationMixin(ApplicationV2) {
     private static ensemble: MimeEntry[] = [];
     private static activeMimeId: string | null = null;
     private static isOpening: boolean = false;
+    private readonly drag = new StageDrag();
 
     static override DEFAULT_OPTIONS = {
         id: "theatre-stage",
@@ -66,6 +68,17 @@ export class TheatreStage extends HandlebarsApplicationMixin(ApplicationV2) {
             isGM: game.user?.isGM,
             isOpening: (this.constructor as typeof TheatreStage).isOpening
         };
+    }
+
+    protected override async _onRender(context: any, options: any): Promise<void> {
+        await super._onRender(context, options);
+        const strip = this.element.querySelector<HTMLElement>(".mimes-ensemble");
+        if (strip) this.drag.bind(strip);
+    }
+
+    protected override _onClose(options: any): void {
+        this.drag.unbind();
+        super._onClose(options);
     }
 
     static async #onSetSpotlight(this: TheatreStage, _event: PointerEvent, target: HTMLElement) {

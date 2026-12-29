@@ -80,6 +80,7 @@ Click the **Theatre Icon** in the sidebar.
 - **Start a performance** Click the theatre masks button to send an ensemble to the stage.
 - **Spotlight:** Click a Mime's portrait on the stage to highlight them.
 - **Visibility:** Toggle the "eye" icon to hide or reveal actors during a live scene. You can use this button to prevent a mime from being visible when the performance starts.  
+- **Make room:** Everyone can drag the row of mimes to another place on their own screen. Double-click the grip above the row to reset it. The performance keeps running.
 - **Curtain Call:** Use the *Close Stage* button in the sidebar footer to end the conversation for everyone.
 
 ### 2. Broadcasting

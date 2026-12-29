@@ -14,7 +14,7 @@
     "verified": "14"
   },
   "esmodules": ["dist/module.js"],
-  "styles": ["styles/module.css"],
+  "styles": ["styles/domla.css", "styles/module.css"],
   "languages": [
     { "lang": "en", "name": "English", "path": "lang/en.json" },
     { "lang": "de", "name": "Deutsch", "path": "lang/de.json" }

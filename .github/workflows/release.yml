@@ -63,7 +63,8 @@ jobs:
             dist/ \
             styles/ \
             templates/ \
-            lang/
+            lang/ \
+            assets
 
       # GitHub Release erstellen + Assets hochladen
       - name: Create Release

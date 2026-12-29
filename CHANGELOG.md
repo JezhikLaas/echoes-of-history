@@ -1,5 +1,9 @@
 # Changelog
-## 0.7.0 - 2026-12-29
+## [0.7.1] - 2026-12-29
+### Fixes
+- Adds missing files to release
+
+## [0.7.0] - 2026-12-29
 ### New
 - Shared Domla look (light and dark) for the sidebar, the edit windows and the theatre stage
 - Sidebar with thumbnails for images and mimes

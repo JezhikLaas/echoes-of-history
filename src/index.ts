@@ -7,6 +7,7 @@ import { writeLog } from "./utils/logging";
 import { initializeApi } from "./api/api-registration";
 import { SocketDispatcher } from "./socket-dispatcher";
 import {CineasticStageManager} from "./cineastic-stage";
+import { registerPictureDrop } from "./picture-drop";
 
 async function registerPartialTemplates(): Promise<void> {
     await ImagesSidebar.registerPartials();
@@ -38,6 +39,7 @@ Hooks.once("ready", () => {
 
     VisionManager.initialize();
     CineasticStageManager.initialize();
+    registerPictureDrop();
 
     writeLog("ready");
 });

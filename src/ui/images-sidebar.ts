@@ -268,43 +268,37 @@ export class ImagesSidebar extends HandlebarsApplicationMixin(ApplicationV2) {
             writeError("Unable to locate id to edit, exiting");
             return;
         }
+        await this.editEntry(id);
+    }
 
+    public async editEntry(id: string): Promise<void> {
         const settings = game.settings as any;
-        const allImages = settings.get(MODULE_ID, "imageList") as any[];
-        const dataEntry = allImages.find(img => img.id === id) as DataEntry;
+        const dataEntry = (settings.get(MODULE_ID, "imageList") as any[]).find(img => img.id === id) as DataEntry;
 
         if (!dataEntry) {
             writeError("Image entry not found in settings list, exiting");
             return;
         }
 
+        // Read the list again on save: entries may have been added while the dialog was open.
+        const save = async (updatedEntry: DataEntry) => {
+            const allImages = settings.get(MODULE_ID, "imageList") as any[];
+            const index = allImages.findIndex(img => img.id === id);
+            if (index > -1) {
+                allImages[index] = updatedEntry;
+                await settings.set(MODULE_ID, "imageList", allImages);
+                await this.render();
+            }
+            else {
+                writeError("Image entry vanished during edit, not updating anything");
+            }
+        };
+
         if (dataEntry.type == "vision") {
-            const dialog = new VisionEditDialog(dataEntry, async (updatedEntry) => {
-                const index = allImages.findIndex(img => img.id === id);
-                if (index > -1) {
-                    allImages[index] = updatedEntry;
-                    await settings.set(MODULE_ID, "imageList", allImages);
-                    await this.render();
-                }
-                else {
-                    writeError("Image entry vanished during edit, not updating anything");
-                }
-            });
-            await dialog.render({ force: true });
+            await new VisionEditDialog(dataEntry, save).render({ force: true });
         }
         else if (dataEntry.type == "mime") {
-            const dialog = new MimeEdit(dataEntry, async (updatedEntry) => {
-                const index = allImages.findIndex(img => img.id === id);
-                if (index > -1) {
-                    allImages[index] = updatedEntry;
-                    await settings.set(MODULE_ID, "imageList", allImages);
-                    await this.render();
-                }
-                else {
-                    writeError("Image entry vanished during edit, not updating anything");
-                }
-            });
-            await dialog.render({ force: true });
+            await new MimeEdit(dataEntry, save).render({ force: true });
         }
     }
 
@@ -517,23 +511,38 @@ export class ImagesSidebar extends HandlebarsApplicationMixin(ApplicationV2) {
     }
 
     private async _addImage(path: string) {
+        const name = path.split('/').pop()?.replace(/\.[^/.]+$/, "") || game.i18n?.format("echoes-of-history.sidebar.new_image");
+        await this.addVision(path, name || "Unbekannt", null);
+    }
+
+    /** Adds a vision to a folder (null: top level) and opens that folder. */
+    public async addVision(path: string, name: string, parentId: string | null): Promise<VisionEntry> {
         const settings = game.settings as any;
         const currentList = settings?.get(MODULE_ID, "imageList") as any[];
-        const name = path.split('/').pop()?.replace(/\.[^/.]+$/, "") || game.i18n?.format("echoes-of-history.sidebar.new_image");
+        // The folder may have been deleted while the file was uploading.
+        const folderId = currentList.some(e => e.id === parentId && e.type === "folder") ? parentId : null;
         const newVision: VisionEntry = {
             id: foundry.utils.randomID(),
             type: "vision",
             path: path,
-            name: name || "Unbekannt",
-            parentId: null,
+            name: name,
+            parentId: folderId,
             fadeIn: settings.get(MODULE_ID, "echoFadeIn"),
             fadeOut: settings.get(MODULE_ID, "echoFadeOut"),
             fadeInExecute: { type: "none" },
             fadeOutExecute: { type: "none" }
         };
 
+        for (let id = folderId; id;) {
+            const folder = currentList.find(e => e.id === id);
+            if (!folder) break;
+            folder.expanded = true;
+            id = folder.parentId;
+        }
+
         await settings.set(MODULE_ID, "imageList", [...currentList, newVision]);
         await this.render({ force: true });
+        return newVision;
     }
 
     private async _deleteImage(id: string) {

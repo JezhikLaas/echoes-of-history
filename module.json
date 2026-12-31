@@ -2,7 +2,7 @@
   "id": "echoes-of-history",
   "title": "Echoes of History",
   "description": "A cinematic 'Previously on…' recap slideshow for Foundry VTT.",
-  "version": "0.9.0",
+  "version": "1.0.0",
   "socket": true,
   "authors": [
     {

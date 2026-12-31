@@ -32,6 +32,7 @@ Start the prepared slideshow using the API.
 - **Dedicated Sidebar Tab:** Manage your cinematic assets (images) with ease.
 - **Deep Folder Structure:** Organize chapters or locations with nested folders.
 - **Videos:** MP4 and WebM work like images; choose loop and sound per video. The volume follows each player's "Environment" slider.
+- **Drop files (with [Picture Drop](https://github.com/JezhikLaas/picture-drop) 0.4.0+):** drag an image or video from your computer onto a folder or the sidebar; the vision is created and opens for editing.
 - **Persistence (F5-Safe):** Visions automatically restore after a refresh.
 - **Event-Driven Macros:** Trigger custom logic on Fade-In and Fade-Out.
 

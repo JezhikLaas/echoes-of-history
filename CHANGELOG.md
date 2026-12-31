@@ -1,4 +1,9 @@
 # Changelog
+## [1.0.0] - 2026-12-30
+### New
+- With the module Picture Drop (0.4.0 or newer): drop an image or video file from your computer onto the sidebar or a folder; it becomes a vision and opens for editing
+### Fixes
+- Saving an edit dialog no longer discards entries added while it was open
 ## [0.9.0] - 2026-12-29
 ### New
 - Visions can be videos (MP4, WebM), with loop and sound selectable per video

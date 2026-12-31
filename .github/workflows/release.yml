@@ -66,6 +66,11 @@ jobs:
             lang/ \
             assets
 
+      - name: Check hosting.json
+        run: |
+          test "$(wc -c < hosting.json)" -le 65536
+          jq -e -n --arg module "${GITHUB_REPOSITORY#*/}" -f .github/hosting-check.jq hosting.json
+
       # GitHub Release erstellen + Assets hochladen
       - name: Create Release
         uses: softprops/action-gh-release@v2
@@ -73,3 +78,4 @@ jobs:
           files: |
             module.json
             module.zip
+            hosting.json

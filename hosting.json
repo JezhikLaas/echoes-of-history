@@ -1,0 +1,37 @@
+{
+  "id": "echoes-of-history",
+  "summary": {
+    "de": "Eröffnet die Sitzung mit einem Rückblick im Vollbild, blendet Visionen als Bild oder Video für alle ein und stellt deine Figuren auf eine Bühne mit Lichtkegel. Mit Picture Drop ziehst du Dateien direkt auf die Seitenleiste.",
+    "en": "Opens the session with a full-screen recap, shows visions as pictures or videos to everyone and puts your characters on a stage with a spotlight. With Picture Drop you drag files straight onto the sidebar."
+  },
+  "requirements": {
+    "de": "Foundry 13 oder 14; Picture Drop braucht Foundry 14",
+    "en": "Foundry 13 or 14; Picture Drop needs Foundry 14"
+  },
+  "announcements": [
+    {
+      "id": "echoes-of-history-0.4.0",
+      "date": "2026-03-31",
+      "title": {
+        "de": "Neu: Echoes of History",
+        "en": "New: Echoes of History"
+      },
+      "text": {
+        "de": "Rückblicke, Visionen und ein Theater für deine Figuren: Echoes of History bringt Stimmung an den virtuellen Spieltisch.",
+        "en": "Recaps, visions and a theatre for your characters: Echoes of History brings atmosphere to the virtual table."
+      }
+    },
+    {
+      "id": "echoes-of-history-1.0.0",
+      "date": "2026-12-30",
+      "title": {
+        "de": "Echoes of History 1.0: Videos und Drag & Drop",
+        "en": "Echoes of History 1.0: videos and drag and drop"
+      },
+      "text": {
+        "de": "Visionen können jetzt Videos sein. Zusammen mit Picture Drop ziehst du Bilder und Videos direkt auf die Seitenleiste.",
+        "en": "Visions can now be videos. Together with Picture Drop you drag pictures and videos straight onto the sidebar."
+      }
+    }
+  ]
+}
